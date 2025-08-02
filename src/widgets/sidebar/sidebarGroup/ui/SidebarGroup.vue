@@ -112,6 +112,8 @@ const deleteGroup = (id: string) => {
     cancelText: 'Отмена',
     onOk: () => {
       store.removeById(id);
+      store.setSelectedConfig('');
+      router.push('/');
     },
   });
 };
@@ -124,6 +126,11 @@ const deleteConfig = (id: string) => {
     cancelText: 'Отмена',
     onOk: () => {
       store.removeById(id);
+      // Если удалённый конфиг был выбран, сбрасываем
+      if (store.selectedConfig?.id === id) {
+        store.setSelectedConfig('');
+        router.push('/');
+      }
     },
   });
 };

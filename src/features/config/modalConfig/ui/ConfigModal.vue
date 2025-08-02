@@ -2,17 +2,28 @@
   <Modal
     :visible="isVisible"
     title="Конфиг"
+    :maskClosable="false"
+    :ok-button-props="{ disabled: isSubmitDisabled }"
     @ok="onSubmit"
     @cancel="closeAndReset"
   >
     <Form layout="vertical">
       <Form.Item
-        label="Имя"
+        label="Название"
         required
       >
-        <Input v-model:value="name" />
+        <Input
+          v-model:value="name"
+          :maxlength="50"
+          show-count
+          placeholder="Введите название"
+          @input="handleInputChange"
+        />
       </Form.Item>
-      <Form.Item label="Колонки">
+      <Form.Item
+        label="Выберите колонки"
+        required
+      >
         <Select
           v-model:value="selectedColumns"
           mode="multiple"
@@ -20,7 +31,7 @@
         />
       </Form.Item>
       <Form.Item
-        label="Группа"
+        label="Выберите группу"
         required
       >
         <Select
@@ -34,18 +45,26 @@
 
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import { useConfigStore } from '@/entities/config/model/store';
 import type { IConfig, IGroup } from '@/entities/config';
 import { ALL_COLUMNS } from '@/shared/constants';
 import { Modal, Form, Select, Input } from 'ant-design-vue';
 
+const router = useRouter();
 const store = useConfigStore();
 
 const name = ref<string>('');
 const selectedColumns = ref<string[]>([]);
 const selectedGroupId = ref<string>('');
+const isSubmitDisabled = ref<boolean>(true);
 
 const isVisible = computed(() => store.modalOpen && store.modalType === 'config');
+
+const handleInputChange = () => {
+  isSubmitDisabled.value =
+    name.value.trim().length === 0 || selectedGroupId.value === '' || selectedColumns.value.length === 0;
+};
 
 const columnOptions = ALL_COLUMNS.map((col) => ({
   label: col.label,
@@ -111,6 +130,8 @@ const onSubmit = async () => {
   }
 
   store.setSelectedConfig(newConfig.id);
+  // Переключаемся на созданный конфиг
+  router.push(`/${newConfig.id}`);
   closeAndReset();
 };
 
@@ -120,4 +141,12 @@ const closeAndReset = () => {
   selectedColumns.value = [];
   selectedGroupId.value = '';
 };
+
+watch(
+  [name, selectedGroupId],
+  () => {
+    handleInputChange();
+  },
+  { immediate: true },
+);
 </script>

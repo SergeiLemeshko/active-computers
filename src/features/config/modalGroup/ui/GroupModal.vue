@@ -2,15 +2,23 @@
   <Modal
     :visible="store.modalOpen && store.modalType === 'group'"
     title="Группа"
+    :maskClosable="false"
+    :ok-button-props="{ disabled: isSubmitDisabled }"
     @ok="onOk"
     @cancel="closeAndReset"
   >
     <Form layout="vertical">
       <FormItem
-        label="Имя"
+        label="Название"
         required
       >
-        <Input v-model:value="name" />
+        <Input
+          v-model:value="name"
+          :maxlength="50"
+          show-count
+          placeholder="Введите название"
+          @input="handleInputChange"
+        />
       </FormItem>
       <FormItem label="Группа-родитель">
         <Select
@@ -31,8 +39,13 @@ import type { IGroup, IConfig } from '@/entities/config';
 
 const store = useConfigStore();
 
-const name = ref('');
+const name = ref<string>('');
 const parentId = ref<string | undefined>(undefined);
+const isSubmitDisabled = ref<boolean>(true);
+
+const handleInputChange = () => {
+  isSubmitDisabled.value = name.value.trim().length === 0;
+};
 
 // Обновление формы при открытии модального окна
 watch(
