@@ -1,5 +1,27 @@
 # Vue 3 + TypeScript + Vite
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Проект реализован на Vue 3 с использованием Composition API, TypeScript, Pinia и Ant Design Vue, придерживаясь архитектурного подхода Feature-Sliced Design (FSD). В рамках FSD код логически разделён по слоям: entities, features, shared, widgets, pages, app, что обеспечивает масштабируемость, модульность и удобство поддержки. Например, entities/config содержит базовые типы и хранилище (store), features/config инкапсулирует бизнес-логику модальных окон и загрузки данных, widgets/sidebar реализует переиспользуемые UI-компоненты боковой панели, а pages/config представляет конкретную страницу с таблицей данных.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+Основной функционал системы — управление древовидной структурой групп и конфигов с возможностью добавления, редактирования и удаления через модальные окна. Данные хранятся в IndexedDB (с помощью библиотеки idb). Навигация реализована с использованием vue-router, а конфигурации отображаются в таблице с колонками, определяемыми динамически на основе выбранного конфига
+
+Откройте терминал (командную строку) и выполните команду для клонирования репозитория:
+
+1. git clone https://github.com/SergeiLemeshko/active-computers.git
+   Эта команда создаст локальную копию проекта на вашем компьютере.
+
+2. Перейдите в папку проекта:
+   cd active-computers
+
+3. Установка зависимостей
+   Установите все необходимые зависимости, указанные в файле package.json:
+   npm install
+   Эта команда загрузит все библиотеки (Vue 3, Pinia, Ant Design Vue и другие), требуемые для работы приложения.
+
+4. Запуск приложения в режиме разработки
+   Запустите сервер для разработки:
+   npm run dev
+
+После выполнения команды:
+Приложение соберётся и запустится.
+В терминале появится ссылка для просмотра (обычно http://localhost:5173).
+Откройте эту ссылку в браузере.
